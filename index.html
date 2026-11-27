@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Foxglow 游戏工作室。了解我们的移动游戏 Mahjong Blast，以及游戏的隐私权政策与服务条款。">
+  <meta name="theme-color" content="#151211">
+  <title>Foxglow · 游戏工作室</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --canvas: #151211;
+      --paper: #fbf1e8;
+      --muted: #c5b5aa;
+      --accent: #ffa66b;
+      --line: #3b302b;
+      font-family: Inter, "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--canvas); color: var(--paper); line-height: 1.6; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    .wrap { width: min(1120px, calc(100% - 80px)); margin-inline: auto; }
+    .skip { position: absolute; top: .75rem; left: .75rem; z-index: 3; transform: translateY(-200%); padding: .5rem 1rem; background: var(--paper); color: var(--canvas); }
+    .skip:focus { transform: translateY(0); }
+    .topline { border-bottom: 1px solid var(--line); }
+    .topline .wrap, .footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .topline .wrap { min-height: 76px; }
+    .brand { display: inline-flex; align-items: center; gap: .7rem; font-size: 1.26rem; font-weight: 800; letter-spacing: -.045em; }
+    .fox-mark { display: inline-block; width: 27px; height: 27px; background: var(--accent); clip-path: polygon(3% 5%, 33% 28%, 67% 28%, 97% 5%, 90% 64%, 50% 98%, 10% 64%); }
+    .menu { display: flex; align-items: center; gap: clamp(1.1rem, 3vw, 2.6rem); color: var(--muted); font-size: .95rem; }
+    .menu a { padding-block: .5rem; }
+    .menu a:hover, .footer a:hover { color: var(--accent); }
+    .hero { position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 548px; padding-block: 26px 32px; }
+    .hero-copy { position: relative; z-index: 1; }
+    .hero h1 { margin: 0; max-width: 9em; font-size: clamp(3rem, 5.5vw, 5.2rem); line-height: 1.15; font-weight: 850; letter-spacing: -.065em; }
+    .hero h1 span { display: block; color: var(--accent); }
+    .hero p { max-width: 25em; margin: 1.5rem 0 1.9rem; color: var(--muted); font-size: clamp(1rem, 1.7vw, 1.13rem); }
+    .primary { display: inline-block; padding: .7rem 1.25rem; border-radius: .55rem; background: var(--accent); color: #21140e; font-weight: 750; }
+    .primary:hover { background: #ffc39c; }
+    .hero-art { position: relative; width: min(100%, 530px); margin-inline: auto; }
+    .hero-art img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 3%, #000 94%, transparent);
+      mask-composite: intersect;
+    }
+    .work { padding: 3rem 0 4.6rem; border-top: 1px solid var(--line); scroll-margin-top: 1.5rem; }
+    h2 { margin: 0 0 1.35rem; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.2; letter-spacing: -.05em; }
+    .game { display: grid; grid-template-columns: 1.05fr 1fr; overflow: hidden; background: #231c19; border: 1px solid #534036; border-radius: 1rem; }
+    .game-art { position: relative; display: grid; place-items: center; min-height: 275px; overflow: hidden; background: radial-gradient(ellipse at 55% 40%, #91503a, #5a2a21 80%); }
+    .game-art::before { position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent 0 22px, #ffddbb12 22px 23px); content: ""; }
+    .tiles { position: relative; display: flex; align-items: center; justify-content: center; gap: clamp(.35rem, 1.5vw, 1.05rem); padding: 1rem; }
+    .tile {
+      display: grid;
+      place-items: center;
+      width: clamp(52px, 7vw, 85px);
+      aspect-ratio: .75;
+      padding-bottom: .1em;
+      background: #fff3d9;
+      color: #22554a;
+      border: 1px solid #f5d9ab;
+      border-radius: .78rem;
+      box-shadow: inset 0 -7px 0 #e0be87, 0 6px 0 #396250, 0 15px 21px #361916a0;
+      font-family: "Noto Serif SC", "SimSun", serif;
+      font-size: clamp(1.65rem, 4vw, 3.15rem);
+      font-weight: 800;
+    }
+    .tile:first-child { transform: translateY(7px) rotate(-15deg); }
+    .tile:nth-child(2) { color: #9d3330; transform: translateY(-8px) rotate(2deg); }
+    .tile:last-child { transform: translateY(9px) rotate(15deg); }
+    .game-copy { align-self: center; padding: clamp(1.7rem, 3.8vw, 3.1rem); }
+    .game-copy h3 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.75rem); letter-spacing: -.055em; line-height: 1.1; }
+    .game-copy p { margin: .85rem 0 1.45rem; color: var(--muted); }
+    .policies { display: flex; flex-wrap: wrap; gap: .65rem 1.3rem; }
+    .policies a { color: var(--accent); text-decoration: underline; text-underline-offset: .3em; text-decoration-color: #b06844; }
+    .policies a:hover { color: var(--paper); }
+    .footer { padding-block: 1.45rem; border-top: 1px solid var(--line); color: var(--muted); }
+    .footer p { margin: 0; }
+    .footer strong { color: var(--paper); }
+    @media (max-width: 820px) {
+      .wrap { width: calc(100% - 48px); }
+      .hero { min-height: 470px; }
+      .hero h1 { font-size: clamp(2.8rem, 7vw, 4.25rem); }
+    }
+    @media (max-width: 580px) {
+      .wrap { width: calc(100% - 36px); }
+      .topline .wrap { min-height: 64px; }
+      .hero { grid-template-columns: 1fr; padding-block: 2.5rem 1.15rem; min-height: auto; }
+      .hero h1 { font-size: clamp(2.55rem, 11vw, 3.7rem); }
+      .hero p { margin: 1.15rem 0 1.45rem; }
+      .hero-art { width: min(100%, 390px); margin: -.65rem auto 0; }
+      .work { padding-block: 2rem 2.7rem; }
+      .game { grid-template-columns: 1fr; }
+      .game-art { min-height: 205px; }
+      .tile { width: 64px; font-size: 2.35rem; }
+      .footer .wrap { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="topline">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Foxglow 首页"><span class="fox-mark" aria-hidden="true"></span>Foxglow</a>
+      <nav class="menu" aria-label="主导航"><a href="#games">游戏</a><a href="#contact">联系</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="intro">
+      <div class="hero-copy">
+        <h1 id="intro">轻松上手，<span>再玩一局。</span></h1>
+        <p>我们是 Foxglow，一个专注于移动休闲游戏的工作室。</p>
+        <a class="primary" href="#games">探索我们的游戏</a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><img src="fox-hero.webp" width="900" height="900" alt="" fetchpriority="high"></div>
+    </section>
+    <section id="games" class="work" aria-labelledby="games-title">
+      <h2 id="games-title">我们的游戏</h2>
+      <article class="game">
+        <div class="game-art" aria-hidden="true"><div class="tiles"><span class="tile">發</span><span class="tile">中</span><span class="tile">東</span></div></div>
+        <div class="game-copy">
+          <h3 lang="en">Mahjong Blast</h3>
+          <p>以麻将为主题的移动益智游戏。</p>
+          <nav class="policies" aria-label="Mahjong Blast 政策">
+            <a href="https://hyde-hoo.github.io/app-terms/com.foxglow.mahjongblast-privacy.html">隐私权政策</a>
+            <a href="https://hyde-hoo.github.io/app-terms/com.foxglow.mahjongblast.html">服务条款</a>
+          </nav>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer id="contact" class="footer">
+    <div class="wrap"><p><strong>Foxglow</strong> · 游戏工作室</p><p><a href="mailto:nealou8888@gmail.com">Mahjong Blast 隐私咨询</a></p></div>
+  </footer>
+</body>
+</html>
