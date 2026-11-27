@@ -3,13 +3,12 @@
   const context = canvas.getContext('2d');
   if (!context) return;
 
-  const width = 640;
-  const height = 640;
+  const { width, height } = canvas;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const bodyGradient = context.createLinearGradient(242, 388, 459, 201);
-  bodyGradient.addColorStop(0, '#dd4526');
-  bodyGradient.addColorStop(.56, '#fb793e');
-  bodyGradient.addColorStop(1, '#ffb46e');
+  bodyGradient.addColorStop(0, '#d14b2b');
+  bodyGradient.addColorStop(.56, '#f47d46');
+  bodyGradient.addColorStop(1, '#fbc478');
   const tailGradient = context.createLinearGradient(93, 181, 277, 399);
   tailGradient.addColorStop(0, '#ffd393');
   tailGradient.addColorStop(.4, '#ff9051');
@@ -17,10 +16,6 @@
   const headGradient = context.createLinearGradient(388, 154, 489, 296);
   headGradient.addColorStop(0, '#ffb871');
   headGradient.addColorStop(1, '#ec6038');
-  const backgroundGlow = context.createRadialGradient(335, 303, 20, 335, 303, 274);
-  backgroundGlow.addColorStop(0, '#e46b3328');
-  backgroundGlow.addColorStop(.52, '#b3432925');
-  backgroundGlow.addColorStop(1, '#aa452500');
 
   const fox = {
     tail: new Path2D('M 295 352 C 246 330 211 360 160 336 C 102 310 97 255 143 190 C 75 209 39 279 64 332 C 86 393 165 431 240 392 C 264 380 287 382 307 363 Z'),
@@ -84,32 +79,39 @@
   const eyebrow = new Path2D('M 455 226 Q 467 224 473 228');
   const cheek = new Path2D('M 476 267 Q 490 268 501 260');
   const eye = new Path2D('M 450 238 Q 462 232 474 238 Q 465 244 454 242 Z');
+  const leftCloud = new Path2D('M 88 188 C 91 180 103 178 112 179 C 114 168 125 160 138 162 C 151 163 156 171 158 178 C 167 173 183 178 186 187 C 190 200 163 203 137 203 C 113 203 80 198 88 188 Z');
+  const rightCloud = new Path2D('M 449 139 C 451 129 462 126 473 130 C 479 114 494 109 508 115 C 519 119 523 127 525 135 C 533 132 547 136 549 144 C 552 155 528 159 501 159 C 477 159 446 153 449 139 Z');
+  const meadow = new Path2D('M 89 407 C 132 372 185 378 227 394 C 293 419 331 406 389 389 C 456 369 514 385 558 419 C 506 465 436 483 330 488 C 206 487 141 461 89 407 Z');
+  const nearMeadow = new Path2D('M 111 424 C 168 430 198 445 268 445 C 355 443 428 400 541 433 C 478 470 410 486 330 488 C 224 488 162 466 111 424 Z');
 
   function draw(time) {
     context.clearRect(0, 0, width, height);
-    context.fillStyle = backgroundGlow;
-    context.fillRect(0, 0, width, height);
+    fill(leftCloud, '#fffaf0cf');
+    fill(rightCloud, '#fffaf0df');
+    fill(meadow, '#bad1af96');
+    fill(nearMeadow, '#a6c49b91');
 
     const wave = time * 2.35;
     context.save();
-    context.globalAlpha = .72 + Math.sin(wave) * .13;
-    stroke(swoosh, '#ff9c5948', 1.6);
-    stroke(fineSwoosh, '#ef6e3948', 1);
+    context.globalAlpha = .8 + Math.sin(wave) * .12;
+    stroke(swoosh, '#fff5d2d9', 3.5);
+    stroke(fineSwoosh, '#f8e8b7a8', 2.2);
     context.restore();
 
     for (const [x, y, size, phase] of embers) {
       context.globalAlpha = .45 + .34 * Math.sin(wave + phase);
-      sparkle(x + Math.sin(wave * .42 + phase) * 7, y + Math.cos(wave * .66 + phase) * 8, size, '#ffb277');
+      sparkle(x + Math.sin(wave * .42 + phase) * 7, y + Math.cos(wave * .66 + phase) * 8, size * 1.22, '#b36e2c');
     }
     context.globalAlpha = 1;
 
     context.save();
-    context.translate(Math.sin(wave * .5) * 8, Math.sin(wave) * -13);
+    context.translate(Math.sin(wave * .5) * 12, Math.sin(wave) * -18);
     pivot(318, 331, -.09 + Math.sin(wave) * .075, () => {
       pivot(256, 355, Math.sin(wave + .65) * .17, () => {
         fill(fox.tail, tailGradient);
         fill(fox.tailTip, '#ffe1ac');
         fill(fox.tailFold, '#77242255');
+        stroke(fox.tail, '#a5443090', 2.2);
       });
       pivot(254, 376, Math.sin(wave - .25) * .24, () => fill(fox.rearFar, '#af442e'));
       pivot(374, 329, Math.sin(wave + .9) * -.21, () => fill(fox.frontFar, '#ad3a26'));
@@ -128,7 +130,7 @@
         fill(fox.face, headGradient);
         fill(fox.muzzle, '#ffe0ab');
         fill(fox.nose, '#311919');
-        stroke(cheek, '#9a492d90', 2);
+        stroke(cheek, '#9a492d99', 2.2);
         stroke(eyebrow, '#a64631', 2);
         const blinkDistance = Math.abs(time % 4.7 - 3.7);
         const openness = Math.min(1, .15 + blinkDistance * 11);
